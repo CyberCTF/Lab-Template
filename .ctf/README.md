@@ -21,6 +21,10 @@ This directory stores **intermediate generation artifacts** that are used during
 
 ### Phase 5 - Metadata
 - `.ctf/metadata.json` - Final metadata for the CyberCTF platform (committed as `lab.json`)
+- `.ctf/brief.md` - The lab's brief, Markdown, published with it and shown to players above the
+  objectives: the scene, and **every account the player starts with** (service, username, password,
+  what it can do) plus where to find each service. No solution steps (those are the objectives' hints).
+  A regular file, not a symlink, at most 20000 characters.
 
 ### Other Artifacts
 - `.ctf/test_results/` - Test execution results and summaries

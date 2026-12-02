@@ -25,7 +25,8 @@ A complete lab built this way: [CyberCTF/invoice-portal-api](https://github.com/
   next to the machine that holds the evidence (see `rules/apps/run/EVIDENCE-INJECTION.md`)
 - `.isoloom/`: generated, committed, never edited (CI fails when it's out of date)
 - `tests/`: pytest suite against `.isoloom/docker/compose.yml`
-- `.ctf/`: planning and metadata (SCENARIO, EVIDENCE, metadata.json)
+- `.ctf/`: planning and metadata (SCENARIO, EVIDENCE, metadata.json), and `brief.md`: the
+  brief players read above the objectives, with every account they start with
 
 ## Run it
 
