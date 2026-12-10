@@ -42,7 +42,7 @@ version, or make the lab Docker-only and say so in the review.
 
 ```bash
 isoloom generate
-isoloom run vagrant .
+isoloom generate --target vagrant && (cd .isoloom/vagrant && vagrant up)
 vagrant ssh web -c 'cd /opt/isoloom && sh build/check/check.sh'
 vagrant destroy -f
 ```

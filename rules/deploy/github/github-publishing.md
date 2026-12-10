@@ -5,10 +5,9 @@ The lab's GitHub Actions workflows (validate, publish) and the mandated player-f
 ## Workflows (from the template, unchanged per lab)
 
 - `.github/workflows/validate.yml`, on every PR and push to `main`:
-  - installs Isoloom at a pinned commit, runs `isoloom validate` and `isoloom check`
-    (fails when `.isoloom/` is out of date: run `isoloom generate` and commit);
-  - brings the Docker edition up (`isoloom run docker .`)
-    with the development evidence and runs the checks (`isoloom test docker .`);
+  - installs Isoloom 3.0.0 (`isoloom/isoloom@v3.0.0`) and runs `isoloom validate`;
+  - generates the Docker edition, brings it up with the development inputs
+    (`.github/scripts/dev_inputs.py`) and runs every check (`.github/scripts/docker_checks.sh`);
   - runs `terraform validate` on every generated `main.tf` and parses every generated Vagrantfile.
 - `.github/workflows/publish.yml`, on push to `main`: registers the lab with CyberCTF
   (CyberBackend `publishLab`) from `.ctf/metadata.json` at the pushed commit. It derives the CPU
@@ -38,10 +37,12 @@ bring back. No vulnerability name, no hint.>
 ```bash
 git clone https://github.com/CyberCTF/<slug>
 cd <slug>
-isoloom run docker .
+isoloom generate --target docker
+set -a; . <(isoloom inspect inputs | .github/scripts/dev_inputs.py --shell); set +a
+.github/scripts/docker_checks.sh   # build, start, check
 ```
 
-With VMs: `isoloom run vagrant .`. The lab is described in `isoloom.yml`
+With VMs: `vagrant up` in `.isoloom/vagrant/`. The lab is described in `isoloom.yml`
 ([Isoloom](https://www.isoloom.com)).
 
 **Access**: http://localhost:<publish port>

@@ -40,7 +40,7 @@ machines:
     vm:
       provision: [provision/web.sh]
 
-# Checks prove the lab behaves, from the player's side, on every target (`isoloom test`).
+# Checks prove the lab behaves, from the player's side, on every target (CI's `.github/scripts/docker_checks.sh`).
 # Isoloom derives the reachability ones from `services` and `reach`; declare what it can't
 # know (a status code, a path), and keep a script for what only a program can tell (a login,
 # the intended path still works).
@@ -50,6 +50,6 @@ checks:
     expect: 401
   - build/check/check.sh
 
-# Shown when the lab is up (`isoloom run`, the launcher's welcome card).
+# Shown when the lab is up (`isoloom message`, the launcher's welcome card).
 message: |
   The portal answers at http://localhost:{{ machines.web.services.0.publish }}/.

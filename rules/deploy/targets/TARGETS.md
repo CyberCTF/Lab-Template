@@ -22,8 +22,9 @@ Docs: https://www.isoloom.com/en/docs/targets
 
 - No `deploy/` folder, no hand-written Vagrantfile, Terraform, Ansible or cloud-init. Lab work
   stays in `isoloom.yml`, `build/`, `provision/`.
-- `.isoloom/` is committed and never edited. CI (`validate.yml`) runs `isoloom check`,
-  `terraform validate` on every `main.tf` and parses every Vagrantfile.
+- `.isoloom/` is generated, never committed or edited. CI (`validate.yml`) runs `isoloom validate`,
+  the Docker edition and its checks, `terraform validate` on every generated `main.tf`, and
+  parses every generated Vagrantfile.
 - Give every machine `docker:` and `vm:` so every target is available. A lab without `docker:`
   on some machine is VM-only: no hosted (hosting runs the Docker edition), but it still runs on
   local VMs, a server, and the clouds whose `cloud-vm` module Isoloom generates for it (aws and

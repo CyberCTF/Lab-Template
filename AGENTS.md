@@ -13,31 +13,31 @@ file is the entry point.
 - **Each machine has two editions**: `docker:` (`build: build/<machine>` with a Dockerfile, plus
   optional `init:` jobs) and `vm:` (`os:` such as `debian-12`, plus `provision:` steps in
   `provision/<machine>.sh`). Containers are the light option; VMs set the bar.
-- **`.isoloom/` is generated** by `isoloom generate` (Compose, Vagrant, Terraform), committed,
-  never edited by hand. CI runs `isoloom check`.
+- **`.isoloom/` is generated** by `isoloom generate` (Compose, Vagrant, Terraform), never
+  committed (`.gitignore`), never edited by hand. The launcher and CI generate it.
 - **Evidence**: the player's proof is a real business artefact, claimed per player at startup
   (`inputs: [CTF_API_URL, CTF_LAUNCH_TOKEN]`, `claim-evidence.sh`) into a machine volume and
   placed in the lab's data. Never hard-coded. Without a token the lab uses its public
   development value.
 - **Checks**: `checks:` holds declared probes (`http`, `tcp`, with `expect`) and
   `build/check/check.sh`; Isoloom derives reachability checks from `services` and `reach`, and
-  `isoloom test` runs them all. `build/check/check.sh` proves the lab is still solvable, from the
+  `.github/scripts/docker_checks.sh` runs them all on Docker. `build/check/check.sh` proves the lab is still solvable, from the
   player's side.
 - Reference lab: `github.com/CyberCTF/invoice-portal-api`. Copy its layout.
 
 ```bash
-isoloom generate
-isoloom run docker .                     # up, then the message
-isoloom test docker .                    # every check, from the player's side
-isoloom down docker .
-isoloom run vagrant .                    # VM edition, one VM per machine
-pytest tests/                            # runs against .isoloom/docker/compose.yml
+isoloom generate --target docker
+set -a; . <(isoloom inspect inputs | .github/scripts/dev_inputs.py --shell); set +a  # dev inputs
+.github/scripts/docker_checks.sh     # build, start, then every check (as CI does)
+docker compose -f .isoloom/docker/compose.yml --profile check down -v
+isoloom generate --target vagrant    # VM edition, one VM per machine: vagrant up in .isoloom/vagrant
+pytest tests/                        # runs against .isoloom/docker/compose.yml
 ```
 
 ## Critical rules
 
 1. Never write `docker-compose.yml`, `build/docker-compose.dev.yml`, a `deploy/` folder,
-   Vagrantfiles or Terraform. Change `isoloom.yml`, run `isoloom generate`, commit `.isoloom/`.
+   Vagrantfiles or Terraform. Change `isoloom.yml` and run `isoloom generate`; `.isoloom/` is not committed.
 2. Give every machine both `docker:` and `vm:`, behaving the same (ports, data, evidence). Only
    VM-only features (Windows, kernel) justify a VM-only lab; then adjust metadata `providers`.
 3. Services listen on the port declared in `services:` (non-default: 3206 web, 3207 database,

@@ -8,10 +8,10 @@ Isoloom and Docker critical errors in the points-based enforcement system.
    - Creating `docker-compose.yml`, `build/docker-compose.dev.yml`, a `deploy/` folder,
      Vagrantfiles, Terraform, cloud-init or `range.yaml`
    - Editing anything under `.isoloom/`
-   - **CORRECT**: Describe the lab in `isoloom.yml`, run `isoloom generate`, commit `.isoloom/`
+   - **CORRECT**: Describe the lab in `isoloom.yml`, run `isoloom generate` (`.isoloom/` is never committed)
 
 2. **Stale or invalid generated files** (-500 points)
-   - `isoloom validate` or `isoloom check` fails
+   - `isoloom validate` fails
    - `isoloom.yml` changed without re-running `isoloom generate`
    - **CORRECT**: Regenerate after every spec change; both commands pass
 

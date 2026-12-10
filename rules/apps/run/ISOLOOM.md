@@ -21,9 +21,9 @@ Docs: https://www.isoloom.com/en/docs/spec-reference (and `/machines`, `/network
   - `.isoloom/docker-vm/`: Docker on one VM (`Vagrantfile`, `proxmox/main.tf`)
   - `.isoloom/proxmox/main.tf`: one VM per machine on Proxmox
   - `.isoloom/cloud-docker/<aws|azure|gcp|digitalocean|linode|oci>/main.tf`
-- `.isoloom/` is committed and never edited by hand. Change `isoloom.yml`, run
-  `isoloom generate`, commit both. CI runs `isoloom validate` and `isoloom check` (fails when
-  `.isoloom/` is out of date).
+- `.isoloom/` is never committed (`.gitignore`) and never edited by hand. Change `isoloom.yml`
+  and run `isoloom generate`; the launcher and CI generate it themselves. CI runs
+  `isoloom validate`, then the Docker edition and its checks.
 
 ## Spec essentials
 
@@ -119,10 +119,10 @@ Give every machine **both** `docker:` and `vm:` when possible. The lab then runs
 ## Commands
 
 ```bash
-isoloom generate                                     # after any change to isoloom.yml
-isoloom run docker .                                 # up, then the message
-isoloom test docker .                                # declared + derived checks, the script
-isoloom connect docker . web                         # a shell on a machine
-isoloom down docker .
-isoloom run vagrant .                                # one VM per machine
+isoloom generate --target docker
+set -a; . <(isoloom inspect inputs | .github/scripts/dev_inputs.py --shell); set +a  # dev inputs
+.github/scripts/docker_checks.sh     # build, start, then every check (as CI does)
+docker compose -f .isoloom/docker/compose.yml --profile check down -v
+docker compose -f .isoloom/docker/compose.yml exec web sh   # a shell on a machine
+isoloom generate --target vagrant    # one VM per machine: vagrant up in .isoloom/vagrant
 ```

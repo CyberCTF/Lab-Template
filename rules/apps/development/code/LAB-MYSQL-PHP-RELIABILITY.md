@@ -102,7 +102,7 @@ Prevent "table missing", empty DB, UNION breakage, and mysqli fatals in PHP+MySQ
 
 - To force init scripts to run:  
 
-  `isoloom down docker . && isoloom run docker .`
+  `docker compose -f .isoloom/docker/compose.yml --profile check down -v && .github/scripts/docker_checks.sh`
 
 - Add a quick MySQL check command in README to verify data presence.
 
@@ -126,7 +126,7 @@ Prevent "table missing", empty DB, UNION breakage, and mysqli fatals in PHP+MySQ
 
 - Empty results or missing tables:
 
-  - `isoloom down docker . && isoloom run docker .`
+  - `docker compose -f .isoloom/docker/compose.yml --profile check down -v && .github/scripts/docker_checks.sh`
 
 - UNION not working:
 
