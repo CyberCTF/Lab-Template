@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       spec: ${{ steps.look.outputs.spec }}
-      docker: ${{ steps.look.outputs.docker }}
+      docker: ${{ steps.docker.outputs.docker }}
     steps:
       - uses: actions/checkout@v4
       - id: look
@@ -45,6 +45,7 @@ jobs:
       - if: steps.look.outputs.spec == 'true'
         run: isoloom validate
       - name: Docker edition?
+        id: docker
         if: steps.look.outputs.spec == 'true'
         run: |
           if isoloom generate --target docker; then
