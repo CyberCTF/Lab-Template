@@ -3,12 +3,12 @@ name: Validate lab
 # The lab is its isoloom.yml (https://www.isoloom.com): on every PR and push to main, and every
 # week (upstream images and package mirrors change under a lab), the spec must be valid and every
 # generated Vagrant and Terraform output well formed, and a lab with a Docker edition must come up
-# and pass its checks. A VM-only lab (e.g. a multi-VM AD range) has no
-# Docker edition and can't boot a hypervisor in CI: the static jobs cover it.
-# Generated files under .isoloom/ are build output (the launcher regenerates them, and so does each
-# job below), never committed.
-# Isoloom is pinned to the release the launcher bundles (3.0.0). A new lab spreads its weekly time: change the cron's minute, hour and day so
-# hundreds of labs don't start together.
+# and pass its checks. A VM-only lab (e.g. a multi-VM AD range) has no Docker edition and can't
+# boot a hypervisor in CI: the static jobs cover it.
+# Generated files under .isoloom/ are build output (the launcher regenerates them, and so does
+# each job below), never committed.
+# Isoloom is pinned to the release the launcher bundles (3.0.0). Each lab spreads its weekly time
+# (the cron's minute, hour and day) so hundreds of labs don't start together.
 # The template itself has no isoloom.yml (only isoloom.yml.example): every job skips.
 on:
   pull_request:
