@@ -44,7 +44,7 @@ writes `.isoloom/docker/compose.yml` from it. Never write a compose file by hand
 
 ```bash
 isoloom generate
-isoloom run docker .
-isoloom test docker .
-isoloom down docker .
+isoloom generate --target docker
+.github/scripts/docker_checks.sh
+docker compose -f .isoloom/docker/compose.yml --profile check down -v
 ```

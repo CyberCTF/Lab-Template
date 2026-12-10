@@ -48,7 +48,7 @@ Database schema consistency and safe MySQL init: prevent runtime fatals, guarant
 
 - MySQL init scripts run ONLY on a fresh data dir; document the reset command:
 
-  - `isoloom down docker . && isoloom run docker .`
+  - `docker compose -f .isoloom/docker/compose.yml --profile check down -v && .github/scripts/docker_checks.sh`
 
 - The `web` machine MUST list `database` in `depends_on` in `isoloom.yml`.
 
@@ -163,7 +163,7 @@ ENV DB_HOST=database \
 
 ## Troubleshooting
 
-- If "table doesn't exist" persists: run `isoloom down docker . && isoloom run docker .`.
+- If "table doesn't exist" persists: run `docker compose -f .isoloom/docker/compose.yml --profile check down -v && .github/scripts/docker_checks.sh`.
 
 - Confirm DB name in env equals the one created in `01-create-databases.sql`.
 

@@ -8,7 +8,7 @@ Critical reminders and common errors to avoid in the points-based enforcement sy
 
 - ❌ **NEVER** write `docker-compose.yml`, `build/docker-compose.dev.yml` or a `deploy/` folder → Describe the lab in `isoloom.yml`
 - ❌ **NEVER** edit `.isoloom/` → Change `isoloom.yml`, run `isoloom generate`, commit
-- ❌ **NEVER** leave `.isoloom/` stale → `isoloom check` must pass
+- ❌ **NEVER** commit or hand-edit `.isoloom/` → it is generated (`isoloom generate`)
 - ❌ **NEVER** give a machine one edition without a reason → Both `docker:` and `vm:`
 - ❌ **NEVER** add `environment:` → Settings in Dockerfile `ENV` or app defaults; only `inputs` at runtime
 - ❌ **NEVER** use a bare `image:` for the database → `build: build/database`

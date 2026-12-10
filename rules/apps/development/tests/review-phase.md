@@ -18,7 +18,7 @@ Follow this checklist to validate the lab without making code/config changes. Do
 
 ## Required Checks
 1) Isoloom and Docker
-   - `isoloom validate` and `isoloom check` pass (`.isoloom/` current, never hand-edited)
+   - `isoloom validate` passes (`.isoloom/` generated, never committed or hand-edited)
    - No root `docker-compose.yml`, no `build/docker-compose.dev.yml`, no `deploy/`
    - Every machine has `docker:` and `vm:` (or a recorded reason for one edition only)
    - Services listen on their declared ports; only the entry point is `publish:`ed
@@ -40,7 +40,7 @@ Follow this checklist to validate the lab without making code/config changes. Do
 4) Tests
    - Coverage per `TEST-REQUIREMENTS.md`
    - Retry behavior per `TEST-RETRY.md` (env-driven; no hardcoded values)
-   - Cleanup per `TEST-EXECUTION.md` (`isoloom down docker .` via env)
+   - Cleanup per `TEST-EXECUTION.md` (`docker compose -f .isoloom/docker/compose.yml --profile check down -v` via env)
    - Phase timing logs per `PHASE-TIMING.md`
 
 ## Outputs

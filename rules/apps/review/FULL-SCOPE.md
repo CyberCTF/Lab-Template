@@ -3,7 +3,7 @@
 Review must assess Docker, DB, UI, and pytest including evidence extraction; no code edits in this phase.
 
 ## Mandatory Checks
-- Isoloom: `isoloom validate` and `isoloom check` pass; both editions (Docker and VM) come up and pass `checks:` (see `ISOLOOM-VALIDATION.md`).
+- Isoloom: `isoloom validate` passes; both editions (Docker and VM) come up and pass `checks:` (see `ISOLOOM-VALIDATION.md`).
 - Docker: images build, machines healthy, services on their declared ports, non-root.
 - Database: init order, user-before-GRANT, privilege separation, connection success.
 - UI: design system compliance (shadcn-like, dark mode, professional), no warnings/disclaimers.

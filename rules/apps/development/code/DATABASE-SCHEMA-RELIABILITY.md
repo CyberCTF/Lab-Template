@@ -86,8 +86,8 @@ machines:
 ## Re-init (document this in README)
 
 ```bash
-isoloom down docker .
-isoloom run docker .
+docker compose -f .isoloom/docker/compose.yml --profile check down -v
+.github/scripts/docker_checks.sh
 ```
 
 - MySQL init scripts only run on a fresh data directory. On the VM edition, `provision/database.sh` loads them when the tables are missing.

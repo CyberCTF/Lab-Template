@@ -1,6 +1,7 @@
 .idea/
 .vscode/*
-# Deploy targets: local state never goes into the lab repo.
+# Generated (isoloom generate) and deploy targets' local state: never in the lab repo.
+.isoloom/
 .vagrant/
 .terraform/
 *.tfstate

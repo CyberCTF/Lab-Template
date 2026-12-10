@@ -6,7 +6,7 @@ Correction must consume REVIEW.md and re-validate the entire lab (Docker, DB, UI
 - Consume `.ctf/REVIEW.md` as the single source of truth for what to fix.
 - Apply fixes only within `isoloom.yml`, `build/`, `provision/` and `tests/`, then run `isoloom generate`; do not add orchestration scripts.
 - After fixes, MUST re-run the full lab validation (same scope as review):
-  - Isoloom: `isoloom validate` and `isoloom check` pass; Docker and VM editions both come up and pass `checks:`.
+  - Isoloom: `isoloom validate` passes; Docker and VM editions both come up and pass `checks:`.
   - Docker: machines healthy, correct ports, non-root.
   - Database: initialization order, user creation before GRANT, privilege separation, connection OK.
   - UI: shadcn-like constraints, dark mode, no warnings/disclaimers, professional layout.
